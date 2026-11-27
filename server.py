@@ -451,4 +451,7 @@ if __name__ == "__main__":
     print(f"  Heartbeat timeout: {HEARTBEAT_TIMEOUT}s")
     print(f"  MCP endpoint: http://{HOST}:{PORT}/mcp")
     print()
-    app.run(host=HOST, port=PORT)
+if __name__ == '__main__':
+    import os
+    port = int(os.environ.get('PORT', 10000))
+    app.run(host='0.0.0.0', port=port, debug=False)
